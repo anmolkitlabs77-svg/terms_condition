@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — Orbit Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/tabler-icons.min.css">
+<style>
+/* ===================================================================
+   Orbit — Legal page stylesheet
+   Shares the same design tokens as the in-app screens (login, onboarding,
+   profile) so these pages read as part of the product, not a bolted-on
+   template.
+=================================================================== */
+
+:root{
+  --void: #060814;
+  --panel: #0d1120;
+  --panel-raised: #111827;
+  --line: #1c2440;
+  --violet: #8b7bff;
+  --cyan: #3fe0d0;
+  --amber: #ffb454;
+  --danger: #f0665f;
+  --ink: #eef1fb;
+  --dim: #5b6690;
+  --mono-dim: #46517a;
+  --body-max: 700px;
+}
+
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+html{ scroll-behavior: smooth; }
+html, body{ background: #010103; }
+
+body{
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(63,224,208,0.12), transparent 60%),
+    radial-gradient(ellipse 70% 40% at 100% 10%, rgba(139,123,255,0.10), transparent 55%),
+    var(--void);
+  min-height: 100vh;
+}
+
+/* ---------------- background starfield ---------------- */
+.stars{ position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.star{ position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #cfd8ff; opacity: 0.5; animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle{ 0%,100%{ opacity: 0.15; } 50%{ opacity: 0.7; } }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .star{ animation: none; opacity: 0.35; }
+}
+
+/* ---------------- top nav ---------------- */
+.topnav{
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 22px;
+  background: rgba(6,8,20,0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand{ display: flex; align-items: center; gap: 9px; text-decoration: none; }
+.brand-mark{
+  width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+  background: radial-gradient(circle at 32% 28%, #2c2960 0%, #12142c 60%, #0a0b1c 100%);
+  box-shadow: 0 0 0 1px rgba(139,123,255,0.3), 0 0 14px -2px rgba(139,123,255,0.5);
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-mark i{ font-size: 13px; background: linear-gradient(135deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-name{ font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.2px; color: var(--ink); }
+.brand-name .dot{ color: var(--cyan); }
+
+.nav-tabs{ display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+.nav-tab{
+  font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase;
+  color: var(--dim); text-decoration: none; padding: 7px 13px; border-radius: 9px;
+}
+.nav-tab.current{ background: linear-gradient(135deg, rgba(63,224,208,0.16), rgba(139,123,255,0.16)); color: var(--cyan); border: 1px solid rgba(63,224,208,0.25); }
+
+/* ---------------- hero ---------------- */
+.hero{ position: relative; z-index: 1; padding: 54px 22px 30px; text-align: center; }
+.eyebrow{ display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.eyebrow .tick{ width: 12px; height: 1px; background: var(--cyan); }
+.eyebrow span{ font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2.5px; color: var(--mono-dim); text-transform: uppercase; }
+
+.hero-orbit{ position: relative; width: 92px; height: 92px; margin: 0 auto 22px; }
+.hero-ring{ position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #1e2748; }
+.hero-ring.r2{ inset: -18px; opacity: 0.6; }
+.hero-core{
+  position: absolute; inset: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #2c2960 0%, #12142c 60%, #0a0b1c 100%);
+  box-shadow: 0 0 0 1px rgba(139,123,255,0.25), 0 0 34px -6px rgba(139,123,255,0.55);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-core i{ font-size: 24px; background: linear-gradient(135deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sat{ position: absolute; top: -3px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px 2px rgba(63,224,208,0.8); animation: spin 16s linear infinite; transform-origin: 50% 46px; }
+@keyframes spin{ from{ transform: translateX(-50%) rotate(0deg) translateY(0); } to{ transform: translateX(-50%) rotate(360deg) translateY(0); } }
+
+.hero h1{ font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.4px; }
+.hero h1 .accent{ background: linear-gradient(135deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-meta{ font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--mono-dim); margin-top: 12px; letter-spacing: 0.4px; }
+.hero-sub{ max-width: 480px; margin: 16px auto 0; color: var(--dim); font-size: 13.5px; line-height: 1.7; }
+
+/* ---------------- layout ---------------- */
+.layout{
+  position: relative; z-index: 1;
+  max-width: 980px; margin: 0 auto;
+  display: grid; grid-template-columns: 220px 1fr; gap: 40px;
+  padding: 10px 22px 80px;
+}
+@media (max-width: 800px){
+  .layout{ grid-template-columns: 1fr; }
+  .toc{ display: none; }
+}
+
+.toc{ position: sticky; top: 84px; align-self: start; }
+.toc-label{ font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 2px; color: var(--mono-dim); text-transform: uppercase; margin-bottom: 12px; }
+.toc-list{ list-style: none; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
+.toc-list a{
+  display: block; padding: 7px 0 7px 14px; margin-left: -1px;
+  border-left: 1px solid transparent;
+  font-size: 12.5px; color: var(--dim); text-decoration: none; line-height: 1.4;
+}
+.toc-list a:hover{ color: var(--cyan); border-left-color: var(--cyan); }
+
+.content{ max-width: var(--body-max); }
+
+.callout{
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--cyan);
+  border-radius: 14px; padding: 15px 17px; margin-bottom: 34px;
+}
+.callout i{ color: var(--cyan); font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+.callout p{ font-size: 12.5px; color: var(--dim); line-height: 1.7; }
+.callout p b{ color: var(--ink); font-weight: 500; }
+
+section.block{ padding-top: 8px; margin-bottom: 40px; scroll-margin-top: 90px; }
+section.block:first-of-type{ margin-top: 0; }
+
+.block-num{
+  font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--cyan);
+  letter-spacing: 1px; margin-bottom: 8px; display: block;
+}
+.block h2{ font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.2px; }
+.block h3{ font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); margin: 20px 0 8px; }
+
+.block p{ font-size: 13.5px; line-height: 1.85; color: #a4b0d4; margin-bottom: 12px; }
+.block p:last-child{ margin-bottom: 0; }
+.block a{ color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(63,224,208,0.3); }
+.block a:hover{ border-bottom-color: var(--cyan); }
+.block strong{ color: var(--ink); font-weight: 500; }
+
+.block ul, .block ol{ margin: 4px 0 16px; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.block li{ font-size: 13.5px; line-height: 1.75; color: #a4b0d4; padding-left: 20px; position: relative; }
+.block li::before{ content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); }
+
+/* data table used for "what we collect" style sections */
+.data-table{ border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 4px 0 16px; }
+.data-row{ display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; padding: 13px 16px; background: var(--panel); }
+.data-row + .data-row{ border-top: 1px solid var(--line); }
+.data-row .k{ font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.5px; color: var(--cyan); text-transform: uppercase; padding-top: 1px; }
+.data-row .v{ font-size: 12.5px; color: #a4b0d4; line-height: 1.65; }
+@media (max-width: 520px){ .data-row{ grid-template-columns: 1fr; gap: 4px; } }
+
+.pill-row{ display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+.pill{ font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.5px; padding: 5px 11px; border-radius: 20px; border: 1px solid var(--line); color: var(--dim); background: var(--panel); }
+
+hr.divider{ border: none; height: 1px; background: linear-gradient(90deg, var(--line), transparent); margin: 44px 0; }
+
+/* ---------------- footer ---------------- */
+.legal-footer{
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--line);
+  padding: 30px 22px 44px;
+  text-align: center;
+}
+.legal-links{ display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.legal-links a{ color: var(--dim); font-size: 12px; text-decoration: none; font-family: 'Inter', sans-serif; }
+.legal-links a:hover{ color: var(--cyan); }
+.legal-dot{ width: 3px; height: 3px; border-radius: 50%; background: var(--line); }
+.app-version{ font-family: 'IBM Plex Mono', monospace; color: var(--mono-dim); font-size: 9.5px; margin-top: 14px; letter-spacing: 1.5px; text-transform: uppercase; }
+.app-version b{ color: var(--dim); }
+
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<nav class="topnav">
+  <a class="brand" href="#top">
+    <span class="brand-mark"><i class="ti ti-planet" aria-hidden="true"></i></span>
+    <span class="brand-name">ORBIT WATCH<span class="dot">.</span></span>
+  </a>
+  <div class="nav-tabs">
+    <a class="nav-tab" href="privacy-policy.html">Privacy</a>
+    <a class="nav-tab current" href="terms.html">Terms</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="eyebrow"><div class="tick"></div><span>Legal · Orbit Watch</span></div>
+
+  <div class="hero-orbit">
+    <div class="hero-ring"></div>
+    <div class="hero-ring r2"></div>
+    <div class="hero-sat"></div>
+    <div class="hero-core"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+  </div>
+
+  <h1>Terms of <span class="accent">Service</span></h1>
+  <div class="hero-meta">Effective August 19, 2026 &nbsp;·&nbsp; Version 2.4.1</div>
+  <p class="hero-sub">The rules for using Orbit Watch — what the app does, what we ask of you, and where NASA's data ends and our responsibility begins.</p>
+</header>
+
+<div class="layout">
+
+  <aside class="toc">
+    <div class="toc-label">On this page</div>
+    <ul class="toc-list">
+      <li><a href="#agreement">01 · Agreement to terms</a></li>
+      <li><a href="#service">02 · The service</a></li>
+      <li><a href="#accounts">03 · Accounts &amp; guest mode</a></li>
+      <li><a href="#apikey">04 · Your NASA API key</a></li>
+      <li><a href="#acceptable-use">05 · Acceptable use</a></li>
+      <li><a href="#accuracy">06 · Data accuracy &amp; disclaimers</a></li>
+      <li><a href="#ip">07 · Intellectual property</a></li>
+      <li><a href="#third-party">08 · Third-party services</a></li>
+      <li><a href="#termination">09 · Termination</a></li>
+      <li><a href="#warranties">10 · Disclaimer of warranties</a></li>
+      <li><a href="#liability">11 · Limitation of liability</a></li>
+      <li><a href="#changes">12 · Changes to these terms</a></li>
+      <li><a href="#law">13 · Governing law</a></li>
+      <li><a href="#contact">14 · Contact us</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <div class="callout">
+      <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+      <p><b>Read before relying on any alert:</b> Orbit Watch surfaces experimental NASA research data for informational purposes. It is not an official space weather warning system — see Section 06.</p>
+    </div>
+
+    <section class="block" id="agreement">
+      <span class="block-num">01</span>
+      <h2>Agreement to terms</h2>
+      <p>By downloading, installing, or using Orbit Watch, you agree to these Terms of Service. If you don't agree, please don't use the app. We may update these terms from time to time as described in Section 12.</p>
+    </section>
+
+    <section class="block" id="service">
+      <span class="block-num">02</span>
+      <h2>The service</h2>
+      <p>Orbit Watch is an app that displays public data from NASA's Open APIs across four tabs:</p>
+      <ul>
+        <li><strong>APOD</strong> — the daily Astronomy Picture of the Day, with its explanation and image credit.</li>
+        <li><strong>NEOs</strong> — near-Earth objects and asteroid close-approach tracking, including hazard and Sentry status.</li>
+        <li><strong>Events</strong> — natural events on Earth such as wildfires, drifting icebergs, and severe storms, from NASA's EONET feed.</li>
+        <li><strong>Weather</strong> — solar flare, CME, and geomagnetic storm alerts from NASA's DONKI feed.</li>
+      </ul>
+      <p>The service is provided for informational and educational use.</p>
+    </section>
+
+    <section class="block" id="accounts">
+      <span class="block-num">03</span>
+      <h2>Accounts &amp; guest mode</h2>
+      <p>You can use Orbit Watch by signing in with Google or by continuing as a Guest.</p>
+      <ul>
+        <li><strong>Signed-in accounts</strong> sync your preferences and saved alerts across devices, and let us associate support requests with your profile.</li>
+        <li><strong>Guest sessions</strong> run locally on your device. They're not backed up, and switching devices or reinstalling the app will lose that data.</li>
+      </ul>
+      <p>You're responsible for keeping your Google account secure, and for any activity that happens under it within Orbit Watch.</p>
+    </section>
+
+    <section class="block" id="apikey">
+      <span class="block-num">04</span>
+      <h2>Your NASA API key</h2>
+      <p>Orbit Watch lets you provide your own NASA API key so the app can query NASA's feeds under your usage limits. You're responsible for keeping that key valid and within NASA's own rate limits and terms of use. We're not responsible for interruptions caused by an expired, revoked, or rate-limited key.</p>
+    </section>
+
+    <section class="block" id="acceptable-use">
+      <span class="block-num">05</span>
+      <h2>Acceptable use</h2>
+      <p>When using Orbit Watch, you agree not to:</p>
+      <ul>
+        <li>Reverse-engineer, decompile, or attempt to extract the app's source code, beyond what applicable law allows.</li>
+        <li>Use automated tools to scrape or overload the app or the NASA feeds it relies on.</li>
+        <li>Misrepresent data shown in the app as an official government warning or forecast.</li>
+        <li>Use the app for any unlawful purpose, or in a way that could disable, overburden, or impair it for other users.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="accuracy">
+      <span class="block-num">06</span>
+      <h2>Data accuracy &amp; disclaimers</h2>
+      <p>All alerts, imagery, and event data in Orbit Watch are sourced directly from NASA's public APIs and reproduced as provided. We don't independently verify, edit, or guarantee the accuracy, completeness, or timeliness of this data.</p>
+      <p>Space weather data from NASA's DONKI feed in particular reflects experimental research modeling from the Moon to Mars Space Weather Analysis Office and NASA CCMC. <strong>NOAA's Space Weather Prediction Center remains the official U.S. government source for space weather forecasts</strong> — do not rely on Orbit Watch alone for decisions where official guidance is required.</p>
+    </section>
+
+    <section class="block" id="ip">
+      <span class="block-num">07</span>
+      <h2>Intellectual property</h2>
+      <p>NASA imagery and data are generally in the public domain, though individual APOD images may carry a separate photographer or observatory copyright, shown as credited in the app. Those rights remain with their respective holders.</p>
+      <p>The Orbit Watch name, logo, interface design, and app code are owned by us or our licensors. You may use them only as part of using the app as intended — not to build a competing product or to imply endorsement.</p>
+    </section>
+
+    <section class="block" id="third-party">
+      <span class="block-num">08</span>
+      <h2>Third-party services</h2>
+      <p>Orbit Watch uses Google Sign-In for authentication and NASA's Open APIs for content. Your use of those services is also governed by their own terms and privacy policies, which we encourage you to review.</p>
+    </section>
+
+    <section class="block" id="termination">
+      <span class="block-num">09</span>
+      <h2>Termination</h2>
+      <p>You can stop using Orbit Watch and delete your account at any time from your Profile. We may suspend or terminate access for accounts that violate these terms, misuse the service, or where required by law.</p>
+    </section>
+
+    <section class="block" id="warranties">
+      <span class="block-num">10</span>
+      <h2>Disclaimer of warranties</h2>
+      <p>Orbit Watch is provided "as is" and "as available," without warranties of any kind, express or implied, including fitness for a particular purpose, non-infringement, or uninterrupted, error-free operation. We don't warrant that the underlying NASA feeds will always be available or accurate.</p>
+    </section>
+
+    <section class="block" id="liability">
+      <span class="block-num">11</span>
+      <h2>Limitation of liability</h2>
+      <p>To the fullest extent permitted by law, Orbit Watch and its team won't be liable for indirect, incidental, or consequential damages arising from your use of the app, including decisions made based on data displayed in it. Nothing in these terms limits liability where the law doesn't allow it.</p>
+    </section>
+
+    <section class="block" id="changes">
+      <span class="block-num">12</span>
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms as the app evolves. If changes are material, we'll update the effective date above and let you know in-app or by email before they take effect. Continued use after that point means you accept the revised terms.</p>
+    </section>
+
+    <section class="block" id="law">
+      <span class="block-num">13</span>
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of your place of residence, to the extent applicable, without regard to conflict-of-law principles, except where local law requires otherwise.</p>
+    </section>
+
+    <section class="block" id="contact">
+      <span class="block-num">14</span>
+      <h2>Contact us</h2>
+      <p>Questions about these terms? Reach us at <a href="mailto:support@orbitwatch.app">support@orbitwatch.app</a>.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="legal-footer">
+  <div class="legal-links">
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <span class="legal-dot"></span>
+    <a href="terms.html">Terms of Service</a>
+  </div>
+  <div class="app-version">Orbit Watch · <b>Build 2.4.1</b> · Rev A</div>
+</footer>
+
+<script>
+  const field = document.getElementById('stars');
+  const COUNT = 60;
+  for (let i = 0; i < COUNT; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    field.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
